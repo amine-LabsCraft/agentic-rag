@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title id="t">Agentic RAG : vos documents répondent, sources à l'appui</title>
+  <desc id="d">Une question arrive, les cinq extraits les plus proches s'allument dans l'espace vectoriel, puis la réponse s'écrit avec sa source.</desc>
+  <defs><style>
+    .step{font-size:17px;font-weight:700;fill:#b9b2ec;text-anchor:middle}
+    .q{animation:q 13s ease-out infinite}@keyframes q{0%,3%{opacity:0;transform:translateY(12px)}6%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+    .ring{transform-origin:622px 206px;animation:ring 13s ease-out infinite}@keyframes ring{0%,17%{opacity:0;transform:scale(.1)}28%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+    .pin{transform-origin:622px 206px;animation:pin 2.2s ease-in-out infinite}@keyframes pin{50%{transform:scale(1.25)}}
+    .lk{animation:lk 13s ease-out infinite}@keyframes lk{0%,31%{opacity:0;}34%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+    .card{animation:card 13s ease-out infinite}@keyframes card{0%,44%{opacity:0;transform:translateX(16px)}47%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+    .src{animation:src 13s ease-out infinite}@keyframes src{0%,72%{opacity:0;transform:translateY(8px)}75%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+    .h0{animation:h0 13s ease-out infinite}@keyframes h0{0%,27%{opacity:0;}30%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+    .h1{animation:h1 13s ease-out infinite}@keyframes h1{0%,28%{opacity:0;}31%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+    .h2{animation:h2 13s ease-out infinite}@keyframes h2{0%,29%{opacity:0;}32%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+    .h3{animation:h3 13s ease-out infinite}@keyframes h3{0%,30%{opacity:0;}33%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+    .h4{animation:h4 13s ease-out infinite}@keyframes h4{0%,31%{opacity:0;}34%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+    .a0{animation:a0 13s linear infinite}@keyframes a0{0%,48%{clip-path:inset(-4px 100% -4px 0);opacity:1}53%,96%{clip-path:inset(-4px 0 -4px 0);opacity:1}98%{clip-path:inset(-4px 0 -4px 0);opacity:0}100%{clip-path:inset(-4px 100% -4px 0);opacity:0}}
+    .a1{animation:a1 13s linear infinite}@keyframes a1{0%,53%{clip-path:inset(-4px 100% -4px 0);opacity:1}58%,96%{clip-path:inset(-4px 0 -4px 0);opacity:1}98%{clip-path:inset(-4px 0 -4px 0);opacity:0}100%{clip-path:inset(-4px 100% -4px 0);opacity:0}}
+    .a2{animation:a2 13s linear infinite}@keyframes a2{0%,58%{clip-path:inset(-4px 100% -4px 0);opacity:1}63%,96%{clip-path:inset(-4px 0 -4px 0);opacity:1}98%{clip-path:inset(-4px 0 -4px 0);opacity:0}100%{clip-path:inset(-4px 100% -4px 0);opacity:0}}
+    .a3{animation:a3 13s linear infinite}@keyframes a3{0%,63%{clip-path:inset(-4px 100% -4px 0);opacity:1}68%,96%{clip-path:inset(-4px 0 -4px 0);opacity:1}98%{clip-path:inset(-4px 0 -4px 0);opacity:0}100%{clip-path:inset(-4px 100% -4px 0);opacity:0}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style></defs>
+  <rect width="1200" height="400" rx="14" fill="#221d4d"/>
+
+  <text x="48" y="104" font-size="54" font-weight="800" fill="#ffffff">Agentic RAG</text>
+  <text x="50" y="143" font-size="21" fill="#dcd8f7">Vos documents répondent,</text>
+  <text x="50" y="170" font-size="21" fill="#dcd8f7">sources à l'appui.</text>
+  <g class="q">
+    <path d="M66 214H358A16 16 0 0 1 374 230V286A16 16 0 0 1 358 302L392 318 330 302H66A16 16 0 0 1 50 286V230A16 16 0 0 1 66 214Z" fill="#3b6ef6"/>
+    <text x="72" y="251" font-size="20" fill="#ffffff">Que dit mon document</text>
+    <text x="72" y="279" font-size="20" fill="#ffffff">sur ce sujet ?</text>
+  </g>
+
+  <rect x="440" y="58" width="364" height="290" rx="16" fill="#2d2763"/>
+  <g fill="#6f67b5"><circle cx="758" cy="196" r="5.5"/><circle cx="521" cy="207" r="4.5"/><circle cx="492" cy="156" r="5.5"/><circle cx="491" cy="280" r="4.5"/><circle cx="684" cy="92" r="4.5"/><circle cx="776" cy="317" r="5.5"/><circle cx="512" cy="86" r="5.5"/><circle cx="631" cy="97" r="3.5"/><circle cx="523" cy="141" r="5.5"/><circle cx="472" cy="195" r="3.5"/><circle cx="731" cy="255" r="4.5"/><circle cx="563" cy="138" r="4.5"/><circle cx="554" cy="99" r="3.5"/><circle cx="733" cy="176" r="3.5"/><circle cx="769" cy="289" r="4.5"/><circle cx="462" cy="133" r="3.5"/><circle cx="776" cy="179" r="3.5"/><circle cx="485" cy="236" r="3.5"/><circle cx="711" cy="148" r="5.5"/><circle cx="771" cy="267" r="3.5"/><circle cx="494" cy="97" r="4.5"/><circle cx="717" cy="125" r="3.5"/><circle cx="523" cy="261" r="5.5"/><circle cx="499" cy="185" r="5.5"/><circle cx="559" cy="298" r="5.5"/><circle cx="529" cy="178" r="5.5"/><circle cx="494" cy="323" r="4.5"/><circle cx="646" cy="293" r="3.5"/><circle cx="521" cy="120" r="5.5"/><circle cx="542" cy="128" r="3.5"/><circle cx="699" cy="311" r="3.5"/><circle cx="525" cy="314" r="4.5"/><circle cx="744" cy="229" r="4.5"/><circle cx="597" cy="107" r="3.5"/><circle cx="474" cy="317" r="5.5"/><circle cx="544" cy="283" r="3.5"/><circle cx="484" cy="138" r="4.5"/><circle cx="756" cy="132" r="5.5"/><circle cx="645" cy="114" r="5.5"/><circle cx="776" cy="242" r="3.5"/><circle cx="564" cy="326" r="3.5"/><circle cx="486" cy="215" r="3.5"/><circle cx="750" cy="295" r="4.5"/><circle cx="603" cy="300" r="4.5"/><circle cx="720" cy="305" r="5.5"/><circle cx="741" cy="92" r="5.5"/><circle cx="590" cy="176" r="5"/><circle cx="655" cy="170" r="5"/><circle cx="668" cy="226" r="5"/><circle cx="612" cy="252" r="5"/><circle cx="575" cy="222" r="5"/></g>
+  <circle class="ring" cx="622" cy="206" r="74" fill="#35d0ba" fill-opacity=".14" stroke="#35d0ba" stroke-width="2.5"/>
+  <g class="lk" stroke="#ffe14d" stroke-width="2" stroke-opacity=".75"><path d="M622 206L590 176"/><path d="M622 206L655 170"/><path d="M622 206L668 226"/><path d="M622 206L612 252"/><path d="M622 206L575 222"/></g>
+  <g fill="#ffe14d"><circle class="h0" cx="590" cy="176" r="8"/><circle class="h1" cx="655" cy="170" r="8"/><circle class="h2" cx="668" cy="226" r="8"/><circle class="h3" cx="612" cy="252" r="8"/><circle class="h4" cx="575" cy="222" r="8"/></g>
+  <circle class="pin" cx="622" cy="206" r="10" fill="#3b6ef6" stroke="#ffffff" stroke-width="3"/>
+
+  <g class="card">
+    <rect x="850" y="84" width="302" height="238" rx="16" fill="#ffffff"/>
+    <path d="M885 101l4.500 11.500 11.500 4.500-11.500 4.500-4.500 11.500-4.500-11.500-11.500-4.500 11.500-4.500z" fill="#6b3fd4"/>
+    <text x="910" y="123" font-size="18" font-weight="700" fill="#221d4d">Réponse</text>
+    <rect class="a0" x="874" y="146" width="232" height="12" rx="6" fill="#c9c4ec"/><rect class="a1" x="874" y="172" width="252" height="12" rx="6" fill="#ffe14d"/><rect class="a2" x="874" y="198" width="214" height="12" rx="6" fill="#c9c4ec"/><rect class="a3" x="874" y="224" width="150" height="12" rx="6" fill="#c9c4ec"/>
+    <g class="src"><rect x="874" y="264" width="180" height="36" rx="18" fill="#e3f8f4"/><text x="892" y="288" font-size="17" font-weight="700" fill="#0b6b5d">source : guide.md</text></g>
+  </g>
+
+  <text class="step" x="212" y="378">1 · La question</text><text class="step" x="622" y="378">2 · Les 5 extraits les plus proches</text><text class="step" x="1001" y="378">3 · La réponse sourcée</text>
+</svg>

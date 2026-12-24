@@ -1,12 +1,34 @@
-﻿# Agentic RAG Masterclass
+﻿<a id="readme-top"></a>
+
+# Agentic RAG Masterclass
+
+![Une question arrive, les cinq extraits les plus proches s’allument, la réponse s’écrit avec sa source](docs/images/hero.svg)
+
+![React](https://img.shields.io/badge/React-18-149ECA?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-Vite-3178C6?logo=typescript&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-SSE-009688?logo=fastapi&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-pgvector-3FCF8E?logo=supabase&logoColor=white)
+![LLM](https://img.shields.io/badge/LLM-compatible%20OpenAI-6B3FD4)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-0B6B5D)](./LICENSE)
 
 Une application web d’apprentissage pour construire et comprendre un système de **RAG** (*Retrieval-Augmented Generation*) : on importe ses documents, puis on discute avec un modèle de langage capable d’y chercher du contexte avant de répondre.
 
 Le projet est pensé comme un support de masterclass, mais il forme aussi une base d’application concrète : authentification, conversations persistantes, ingestion de documents, recherche vectorielle, réponses en streaming, configuration centralisée des fournisseurs IA et traçabilité optionnelle.
 
+> [!IMPORTANT]
 > **État actuel : modules 1 et 2 terminés.** Les formats actuellement pris en charge sont uniquement `.txt` et `.md`. Les fonctionnalités citées dans le PRD telles que PDF/DOCX, recherche hybride, reranking, Text-to-SQL, recherche web, sous-agents et déploiement sont prévues pour les modules suivants ; elles ne sont pas encore implémentées.
 
+### 🧭 Choisissez votre parcours
 
+| Vous voulez… | Suivez ce chemin |
+| --- | --- |
+| 👋 **Comprendre l’idée** | [Ce que fait l’application](#ce-que-fait-lapplication) → [Les notions clés](#quelques-notions-clés) |
+| 🎮 **Jouer** contre l’agent | [Que va-t-il trouver ?](#-à-vous-de-jouer--que-va-trouver-lagent-) |
+| 🔬 **Ouvrir le moteur** | [Le pipeline RAG](#comprendre-le-pipeline-rag) → [Le code](#architecture-et-organisation-du-code) → [L’API](#référence-api) |
+| ⚡ **Lancer le projet** | [Prérequis](#prérequis) → [Installation](#installation-rapide) → [Premier démarrage](#premier-démarrage-et-première-configuration) |
+| 🆘 **Débloquer une erreur** | [Problèmes fréquents](#problèmes-fréquents) |
+| 🛡️ **Passer en production** | [Sécurité](#sécurité-et-passage-en-production) |
 
 ## 🏗️ Architecture
 
@@ -14,9 +36,8 @@ Le projet est pensé comme un support de masterclass, mais il forme aussi une ba
   <img src="./RAG.png" alt="RAG Agentic Architecture" width="900"/>
 </p>
 
-
-
-## Sommaire
+<details>
+<summary><b>📚 Sommaire complet</b> (cliquer pour ouvrir)</summary>
 
 - [Ce que fait l’application](#ce-que-fait-lapplication)
 - [Vue d’ensemble technique](#vue-densemble-technique)
@@ -33,6 +54,9 @@ Le projet est pensé comme un support de masterclass, mais il forme aussi une ba
 - [Validation et dépannage](#validation-et-dépannage)
 - [Sécurité et passage en production](#sécurité-et-passage-en-production)
 - [Feuille de route](#feuille-de-route)
+- [Auteur et licence](#-auteur-et-licence)
+
+</details>
 
 ## Ce que fait l’application
 
@@ -98,8 +122,6 @@ Les instructions suivantes démarrent l’application sur :
 - API backend : `http://localhost:8000`
 - Santé de l’API : `http://localhost:8000/health`
 
-
-
 ### 1. Installer les dépendances backend
 
 Depuis la racine du projet :
@@ -136,7 +158,8 @@ Copy-Item backend\.env.example backend\.env
 Copy-Item frontend\.env.example frontend\.env
 ```
 
-Les fichiers `.env` sont ignorés par Git : ne les versionnez jamais.
+> [!CAUTION]
+> Les fichiers `.env` sont ignorés par Git : ne les versionnez jamais.
 
 ### 5. Démarrer les deux services
 
@@ -184,6 +207,9 @@ La réponse attendue est :
 
 ### Option B — Supabase local
 
+<details>
+<summary><b>Déplier l’installation locale (Docker + CLI)</b></summary>
+
 Depuis la racine du projet :
 
 ```powershell
@@ -199,6 +225,8 @@ Pour arrêter les services locaux :
 ```powershell
 supabase stop
 ```
+
+</details>
 
 ### Ce que créent les migrations
 
@@ -280,6 +308,7 @@ WHERE user_id = (
 
 Déconnectez-vous puis reconnectez-vous. Le menu utilisateur affichera alors **Settings**. Seul un administrateur peut modifier la configuration IA globale.
 
+> [!NOTE]
 > Les migrations récentes révoquent tout ancien rôle administrateur attribué à un compte de démonstration. Attribuez toujours le premier rôle explicitement avec la requête ci-dessus.
 
 ### 2. Configurer le modèle de chat et les embeddings
@@ -295,7 +324,8 @@ Dans **Settings**, renseignez deux ensembles de paramètres :
 
 Les clés sont masquées à la relecture. Avec `SETTINGS_ENCRYPTION_KEY`, elles sont également chiffrées avant stockage ; sans cette variable, elles sont stockées en clair dans `global_settings`.
 
-**Important :** le projet utilise une configuration d’embeddings globale. Dès qu’un chunk existe, l’interface verrouille les réglages d’embeddings. Supprimez tous les documents avant de changer de modèle, d’endpoint, de clé ou de dimension ; cela évite de comparer des vecteurs incompatibles.
+> [!WARNING]
+> Le projet utilise une configuration d’embeddings globale. Dès qu’un chunk existe, l’interface verrouille les réglages d’embeddings. Supprimez tous les documents avant de changer de modèle, d’endpoint, de clé ou de dimension ; cela évite de comparer des vecteurs incompatibles.
 
 ### 3. Vérifier le parcours complet
 
@@ -339,34 +369,77 @@ La suppression d’un document supprime son fichier Storage ainsi que ses chunks
 
 ### Ingestion
 
-```text
-Fichier .txt / .md
-  → Storage Supabase privé
-  → enregistrement `documents` (pending)
-  → tâche FastAPI en arrière-plan (processing)
-  → décodage UTF-8
-  → découpage récursif
-  → embeddings par lots de 50
-  → table `chunks` + pgvector
-  → document marqué completed
+```mermaid
+flowchart LR
+    F["📄 Fichier<br/>.txt / .md"] --> ST["🔒 Storage<br/>Supabase privé"]
+    ST --> P(["pending"])
+    P -->|"tâche FastAPI<br/>en arrière-plan"| W(["processing"])
+    W --> D["✂️ Décodage UTF-8<br/>puis découpage récursif"]
+    D --> E["🧮 Embeddings<br/>par lots de 50"]
+    E --> C[("chunks<br/>pgvector")]
+    C --> OK(["✅ completed"])
 ```
 
 Le découpage est volontairement simple et sans framework externe : il vise **1 000 caractères** par chunk, avec un chevauchement de **200 caractères**. Il essaie successivement les séparateurs paragraphe, ligne, phrase puis espace. Le chevauchement préserve une partie du contexte d’un chunk à l’autre.
 
 ### Réponse augmentée
 
-```text
-Question utilisateur
-  → historique complet du fil + prompt système
-  → le LLM décide éventuellement d’appeler `search_documents`
-  → embedding de la requête
-  → `match_chunks` : top 5, similarité cosinus > 0,50, limitée à l’utilisateur
-  → extraits formatés avec leurs noms de fichiers
-  → nouvelle génération du LLM
-  → texte envoyé progressivement au navigateur puis sauvegardé
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Vous
+    participant F as FastAPI
+    participant L as LLM
+    participant V as pgvector
+
+    U->>F: question
+    F->>L: historique complet du fil + prompt système
+    opt le LLM décide de chercher
+        L-->>F: search_documents(requête)
+        F->>V: embedding de la requête, puis match_chunks
+        V-->>F: top 5, similarité > 0,50, vos documents seulement
+        F->>L: extraits + noms de fichiers
+    end
+    L-->>F: réponse
+    F-->>U: texte envoyé progressivement (SSE), puis sauvegardé
 ```
 
 Le modèle peut répondre sans recherche lorsqu’il estime qu’un document n’est pas pertinent. La recherche n’est donc pas forcée à chaque message. Au maximum trois tours d’appels d’outils sont autorisés par réponse pour éviter les boucles infinies.
+
+### 🎮 À vous de jouer : que va trouver l’agent ?
+
+Trois situations, une seule question : l’agent va-t-il s’appuyer sur un document ? Donnez votre réponse,
+puis cliquez.
+
+<details>
+<summary><b>Manche 1.</b> « Mon compte est tout neuf, je n’ai encore rien importé. »</summary>
+
+<br>
+
+**🙅 Non.** Sans document, le backend ne propose même pas l’outil `search_documents` au modèle. Il répond
+avec ses seules connaissances.
+
+</details>
+
+<details>
+<summary><b>Manche 2.</b> « Mon meilleur extrait obtient une similarité de 0,48. »</summary>
+
+<br>
+
+**🙅 Non.** Il faut dépasser **0,50**. L’extrait reste dans la base et l’agent ne le voit jamais. Reformulez
+la question avec les mots du document pour l’en rapprocher.
+
+</details>
+
+<details>
+<summary><b>Manche 3, le piège.</b> « La réponse parfaite existe, dans le document d’un collègue. »</summary>
+
+<br>
+
+**🙅 Non, et c’est voulu.** `match_chunks` ne cherche que dans **vos** chunks. Même un extrait parfait reste
+invisible s’il appartient à quelqu’un d’autre.
+
+</details>
 
 ### Quelques notions clés
 
@@ -379,6 +452,9 @@ Le modèle peut répondre sans recherche lorsqu’il estime qu’un document n�
 | Streaming SSE | Le backend envoie de petits fragments de réponse au navigateur au fil de la génération. |
 
 ## Architecture et organisation du code
+
+<details>
+<summary><b>Déplier l’arborescence</b></summary>
 
 ```text
 RAG_Agentic/
@@ -404,6 +480,8 @@ RAG_Agentic/
 ├── PROGRESS.md                     # Avancement des modules
 └── CLAUDE.md                       # Contexte et conventions de développement assisté
 ```
+
+</details>
 
 ### Backend
 
@@ -499,6 +577,9 @@ Des scénarios de validation API et interface sont documentés dans `.agent/vali
 
 ### Problèmes fréquents
 
+<details>
+<summary><b>9 symptômes, 9 correctifs</b></summary>
+
 | Symptôme | Cause probable | Correctif |
 | --- | --- | --- |
 | Le backend échoue au démarrage avec des variables manquantes | `backend/.env` absent ou incomplet. | Vérifiez les trois variables Supabase et la syntaxe JSON de `CORS_ORIGINS`. |
@@ -510,6 +591,8 @@ Des scénarios de validation API et interface sont documentés dans `.agent/vali
 | Erreur CORS dans le navigateur | L’URL du frontend n’est pas autorisée par le backend. | Ajoutez l’URL exacte dans `CORS_ORIGINS` sous forme de liste JSON puis redémarrez le backend. |
 | Les statuts ne se mettent pas à jour en direct | Realtime ou la publication de `documents` n’est pas active. | Vérifiez que toutes les migrations ont été appliquées et rechargez la page. |
 | Le port est déjà occupé | Un serveur précédent écoute encore sur 8000 ou 5173. | Lancez le script d’arrêt correspondant, ou libérez le port concerné. |
+
+</details>
 
 ## Sécurité et passage en production
 
@@ -548,16 +631,29 @@ Le [PRD](./PRD.md) décrit le parcours complet. L’état suivi dans [PROGRESS.m
 - `supabase/migrations/` : source de vérité du schéma de données.
 - `.agent/plans/` : plans d’implémentation historiques.
 
+## 🤝 Contribuer
 
-## 👤 Auteur
-
-**Amine Ait Ali**  
-*Data & AI Engineer*
-
-[![GitHub](https://img.shields.io/badge/GitHub-amine--LabsCraft-181717?style=flat&logo=github)](https://github.com/amine-LabsCraft)
-[![Portfolio](https://img.shields.io/badge/Portfolio-amine--aitali--5752.netlify.app-00C7B7?style=flat&logo=netlify&logoColor=white)](https://amine-aitali-5752.netlify.app/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Amine_Ait_Ali-0A66C2?style=flat&logo=linkedin)](https://www.linkedin.com/in/amine-data-engineer)
+Si vous contribuez au projet, gardez ce README synchronisé avec le comportement livré : mettez à jour les formats acceptés, les variables requises, les routes, les limites, la sécurité et le statut de la roadmap à chaque module ajouté.
 
 ---
 
-Si vous contribuez au projet, gardez ce README synchronisé avec le comportement livré : mettez à jour les formats acceptés, les variables requises, les routes, les limites, la sécurité et le statut de la roadmap à chaque module ajouté.
+## 👤 Auteur et licence
+
+Un bon RAG cite toujours ses sources. Celui-ci commence par les siennes :
+
+| 💬 Question | ✨ Réponse | 📎 Source |
+| --- | --- | --- |
+| Qui a construit ce projet ? | **Amine Ait Ali**, *Data & AI Engineer* | [GitHub](https://github.com/amine-LabsCraft) |
+| Où voir ses autres projets ? | Sur son portfolio, ou sur LinkedIn | [Portfolio](https://amine-aitali-5752.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/amine-data-engineer) |
+| Je peux réutiliser le code ? | Oui, il est sous **licence MIT** : utilisez, modifiez, partagez, en gardant la mention de copyright | [LICENSE](./LICENSE) |
+| D’où vient l’idée ? | Du cours *Claude Code Agentic RAG Masterclass* de The AI Automators. Leur logo et les textes repris du cours (`PRD.md`, une partie de `CLAUDE.md` et de `PROGRESS.md`) leur appartiennent et ne sont pas couverts par la licence MIT | [Dépôt du cours](https://github.com/theaiautomators/claude-code-agentic-rag-masterclass) |
+
+![Le RAG répond : projet construit par Amine Ait Ali, code sous licence MIT](docs/images/signature.svg)
+
+<p align="center">
+  <a href="https://github.com/amine-LabsCraft"><img alt="GitHub : amine-LabsCraft" src="https://img.shields.io/badge/GitHub-amine--LabsCraft-181717?style=for-the-badge&logo=github&logoColor=white"></a>
+  <a href="https://amine-aitali-5752.netlify.app/"><img alt="Portfolio d’Amine Ait Ali" src="https://img.shields.io/badge/Portfolio-visiter-6B3FD4?style=for-the-badge&logo=netlify&logoColor=white"></a>
+  <a href="./LICENSE"><img alt="Licence MIT" src="https://img.shields.io/badge/Licence-MIT-0B6B5D?style=for-the-badge"></a>
+</p>
+
+<p align="center"><a href="#readme-top">⬆️ Poser une nouvelle question</a></p>

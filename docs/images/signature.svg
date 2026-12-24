@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title id="t">Le RAG répond à propos de son auteur</title>
+  <desc id="d">Qui a construit ce projet ? Amine Ait Ali, source README.md. Et la licence ? MIT, source LICENSE.</desc>
+  <defs><style>
+    .q1{animation:q1 16s ease-out infinite}@keyframes q1{0%,2%{opacity:0;transform:translateY(10px)}5%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+    .t1{animation:t1 16s ease-out infinite}@keyframes t1{0%,10%{opacity:0;}13%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+    .b1{animation:b1 16s ease-out infinite}@keyframes b1{0%,16%{opacity:0;transform:translateY(10px)}19%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+    .w1{animation:w1 16s linear infinite}@keyframes w1{0%,19%{clip-path:inset(-4px 100% -4px 0);opacity:1}29%,96%{clip-path:inset(-4px 0 -4px 0);opacity:1}98%{clip-path:inset(-4px 0 -4px 0);opacity:0}100%{clip-path:inset(-4px 100% -4px 0);opacity:0}}
+    .s1{animation:s1 16s ease-out infinite}@keyframes s1{0%,31%{opacity:0;}34%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+    .q2{animation:q2 16s ease-out infinite}@keyframes q2{0%,40%{opacity:0;transform:translateY(10px)}43%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+    .t2{animation:t2 16s ease-out infinite}@keyframes t2{0%,48%{opacity:0;}51%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+    .b2{animation:b2 16s ease-out infinite}@keyframes b2{0%,54%{opacity:0;transform:translateY(10px)}57%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+    .w2{animation:w2 16s linear infinite}@keyframes w2{0%,57%{clip-path:inset(-4px 100% -4px 0);opacity:1}69%,96%{clip-path:inset(-4px 0 -4px 0);opacity:1}98%{clip-path:inset(-4px 0 -4px 0);opacity:0}100%{clip-path:inset(-4px 100% -4px 0);opacity:0}}
+    .s2{animation:s2 16s ease-out infinite}@keyframes s2{0%,71%{opacity:0;}74%,96%{opacity:1;transform:none}99%,100%{opacity:0}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style></defs>
+  <rect width="1200" height="380" rx="14" fill="#221d4d"/>
+  <g class="q1"><rect x="850" y="30" width="300" height="46" rx="16" fill="#3b6ef6"/><text x="1000.0" y="60" font-size="20" fill="#fff" text-anchor="middle">Qui a construit ce projet ?</text></g>
+  <text class="t1" x="112" y="100" font-size="17" fill="#b9b2ec" font-family="Consolas,Menlo,monospace">search_documents("auteur")</text>
+  <g class="b1"><circle cx="72" cy="139" r="22" fill="#6b3fd4"/><path d="M72 125l3.800 10.200 10.200 3.800-10.200 3.800-3.800 10.200-3.800-10.200-10.200-3.800 10.200-3.800z" fill="#fff"/><rect x="110" y="112" width="400" height="54" rx="16" fill="#fff"/>
+    <text class="w1" x="132" y="147" font-size="21" font-weight="700" fill="#221d4d">Amine Ait Ali, Data &amp; AI Engineer</text></g>
+  <g class="s1"><rect x="526" y="121" width="194" height="36" rx="18" fill="#e3f8f4"/><text x="623.0" y="145" font-size="17" font-weight="700" fill="#0b6b5d" text-anchor="middle">source : README.md</text></g>
+  <g class="q2"><rect x="820" y="196" width="330" height="46" rx="16" fill="#3b6ef6"/><text x="985.0" y="226" font-size="20" fill="#fff" text-anchor="middle">Et je peux réutiliser le code ?</text></g>
+  <text class="t2" x="112" y="266" font-size="17" fill="#b9b2ec" font-family="Consolas,Menlo,monospace">search_documents("licence")</text>
+  <g class="b2"><circle cx="72" cy="305" r="22" fill="#6b3fd4"/><path d="M72 291l3.800 10.200 10.200 3.800-10.200 3.800-3.800 10.200-3.800-10.200-10.200-3.800 10.200-3.800z" fill="#fff"/><rect x="110" y="278" width="340" height="54" rx="16" fill="#fff"/>
+    <text class="w2" x="132" y="313" font-size="21" font-weight="700" fill="#221d4d">Oui, il est sous licence MIT.</text></g>
+  <g class="s2"><rect x="466" y="287" width="164" height="36" rx="18" fill="#e3f8f4"/><text x="548.0" y="311" font-size="17" font-weight="700" fill="#0b6b5d" text-anchor="middle">source : LICENSE</text></g>
+</svg>
